@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { it } from 'node:test';
 import { Context } from '@deepseek-ai/cordis';
 import { createScope } from '@deepseek-ai/dsh-scope';
+import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection';
 import { SystemPrompt } from '@deepseek-ai/dsh-system-prompt';
 import * as bashTool from '@deepseek-ai/dsh-tool-bash';
 import ToolsService from '@deepseek-ai/dsh-tools';
@@ -24,6 +25,7 @@ for (const [layout, title] of [
         throw new Error('已到达进程启动边界');
       },
     });
+    await root.plugin(SessionProjectionRegistry, {});
     await root.plugin(SystemPrompt, {});
     await root.plugin(ToolsService, {});
     root.provide('shellEnv', { collect: () => ({}) });
