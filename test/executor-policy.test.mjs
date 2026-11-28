@@ -5,6 +5,7 @@ import { createScope } from '@deepseek-ai/dsh-scope';
 import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection';
 import { SystemPrompt } from '@deepseek-ai/dsh-system-prompt';
 import * as bashTool from '@deepseek-ai/dsh-tool-bash';
+import * as NativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native';
 import ToolsService from '@deepseek-ai/dsh-tools';
 import { ToolExecutionPipeline } from '@deepseek-ai/dsh-tools/pipeline';
 import * as plugin from '../lib/index.js';
@@ -28,6 +29,7 @@ for (const [layout, title] of [
     await root.plugin(SessionProjectionRegistry, {});
     await root.plugin(SystemPrompt, {});
     await root.plugin(ToolsService, {});
+    await root.plugin(NativeToolRegistry, {});
     root.provide('shellEnv', { collect: () => ({}) });
     root.provide('workingDirectory', { ensure: async () => process.cwd() });
     const preset = {},
@@ -64,7 +66,7 @@ for (const [layout, title] of [
     };
     await toolCtx.plugin(bashTool, { enableRunInBackground: false });
     const caller = layout === 'executor-preset' ? { session: agent.session } : agent;
-    const pipeline = new ToolExecutionPipeline(root);
+    const pipeline = new ToolExecutionPipeline(root, root.tools);
     for (const current of ['read-only', 'workspace-write', 'danger-full-access']) {
       mode = current;
       const prepared = await pipeline.prepare({
