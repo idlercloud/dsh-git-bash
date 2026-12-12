@@ -5,6 +5,7 @@
 import assert from 'node:assert/strict';
 import { it } from 'node:test';
 import { Context } from '@deepseek-ai/cordis';
+import { SessionDataService } from '@deepseek-ai/dsh-session-data';
 import SessionProjectionRegistry from '@deepseek-ai/dsh-session-projection';
 import { SystemPrompt } from '@deepseek-ai/dsh-system-prompt';
 import * as bashTool from '@deepseek-ai/dsh-tool-bash';
@@ -31,6 +32,7 @@ async function createHarness(t, { mode = 'read-only', approval = true } = {}) {
       throw new Error('已到达进程启动边界');
     },
   });
+  await root.plugin(SessionDataService, {});
   await root.plugin(SessionProjectionRegistry, {});
   await root.plugin(SystemPrompt, {});
   await root.plugin(ToolsService, {});
