@@ -2,7 +2,7 @@
  * 离线验证脚本：用真实 cordis + 真实 dsh-bash-local 驱动本插件，不需要启动 DSH。
  *
  * 运行前提：仓库根目录已执行 npm install（devDependencies 里有 cordis 与
- *   dsh-bash-local@0.3.0-rc.1），再从仓库根目录运行：
+ *   dsh-bash-local@0.3.0-rc.2），再从仓库根目录运行：
  *     node test/harness.mjs
  * 检查点：宿主 shell 未被顶替 / 隔离作用域内是本执行器 /
  *         真实 bash 执行 / 交给 spawn 的 argv0 是解析结果 / workdir 归一化 /
